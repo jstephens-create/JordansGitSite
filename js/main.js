@@ -14,17 +14,6 @@ async function loadStage(name, importStage, section) {
   }
 }
 
-function whenNear(section, callback) {
-  if (!section) return;
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) {
-      observer.disconnect();
-      callback();
-    }
-  }, { rootMargin: '100% 0px' });
-  observer.observe(section);
-}
-
 // Move focus to the heading of the section named in the URL fragment (FR-003).
 function focusFragment() {
   const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -38,7 +27,5 @@ function focusFragment() {
 addEventListener('hashchange', focusFragment);
 focusFragment();
 
-loadStage('command', () => import('./command.js'), $('#entry'));
 loadStage('nav', () => import('./nav.js'), $('.site-nav'));
-whenNear($('#gis'), () => loadStage('gis', () => import('./gis/render.js'), $('#gis')));
 if (new URLSearchParams(location.search).has('audit')) loadStage('audit', () => import('./audit.js'), null);

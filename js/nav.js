@@ -16,7 +16,7 @@ function markCurrent(id) {
 }
 
 export function init(nav) {
-  const list = nav.querySelector('ol');
+  const list = nav.querySelector('ul');
   const originals = [...list.children];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 

@@ -39,6 +39,16 @@ _*
 *.orig
 *.tmp
 
+# Documents remain local unless explicitly approved for the public site.
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+!/assets/documents/Jordan_Stephens_Technical_Resume.pdf
+
 # AI and tooling (never published)
 .claude/
 .serena/
