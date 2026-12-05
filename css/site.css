@@ -226,6 +226,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .section-heading { align-self: start; }
 .section-number { margin: 0 0 0.6rem; font: 0.6875rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--optical); }
 .project-card { min-width: 0; border: 1px solid var(--rule); background: linear-gradient(145deg, rgb(16 28 44 / 84%), rgb(8 12 18 / 88%)); }
+.architecture + .project-card { margin-top: 4rem; }
 .project-link { display: grid; color: inherit; text-decoration: none; }
 .project-image { position: relative; overflow: hidden; background: var(--surface); }
 .project-image::after { position: absolute; inset: 0; content: ""; pointer-events: none; border: 1px solid rgb(156 223 255 / 12%); }
@@ -263,6 +264,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   .architecture-step:nth-child(even)::after { display: none; }
   .project-type { font-size: 0.625rem; }
 }
+.architecture-grid--components .architecture-step::after { display: none; }
 
 /* Content audit panel (?audit) */
 .audit-panel {
