@@ -217,6 +217,62 @@
             </li>
           </ol>
         </div>
+
+        <article class="project-card">
+          <a class="project-link" href="https://wendy-co-local.jordanstephens.workers.dev/" target="_blank" rel="noopener">
+            <div class="project-image">
+              <img src="assets/img/projects/wendy-demo.png" width="1440" height="900" alt="Screenshot of the Wendy.co Overview dashboard with sample data showing total net worth, a 12-month trajectory, and a financial health score.">
+              <span class="project-image-action">Open live app <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="project-copy">
+              <p class="project-type">Product Project <span aria-hidden="true">·</span> Web Application</p>
+              <h3>Wendy.co — Financial Intelligence for Entrepreneurs</h3>
+              <p class="project-tagline">Your money. Your decisions. Your future.</p>
+              <p class="project-description">A financial intelligence platform that brings net worth, cash flow, savings, investments and business finances into one command center. Wendy.co keeps business books separate from personal accounts, scores financial risk across five exposures, models what-if scenarios, and offers an assistant whose answers trace back to the user's own records, with account security including authenticator-app sign-in.</p>
+              <span class="project-cta">Open live app <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </article>
+        <p class="demo-note">The public build is a browser-based prototype. Visitors can explore dashboards, business tracking, risk and scenario tools, financial education content and the cash-access directory.</p>
+
+        <div class="architecture" aria-labelledby="wendy-architecture-title">
+          <div class="architecture-heading">
+            <h3 id="wendy-architecture-title">Project Architecture</h3>
+            <p>Key components <span aria-hidden="true">/</span> build and browser technologies</p>
+          </div>
+          <ol class="architecture-grid architecture-grid--components">
+            <li class="architecture-step">
+              <span class="architecture-index">01</span>
+              <h4>Application Shell</h4>
+              <p>React · TanStack Router · server-rendered routes</p>
+            </li>
+            <li class="architecture-step">
+              <span class="architecture-index">02</span>
+              <h4>Data Layer</h4>
+              <p>Entity &amp; command API · localStorage or Supabase backend</p>
+            </li>
+            <li class="architecture-step">
+              <span class="architecture-index">03</span>
+              <h4>Import &amp; Validation</h4>
+              <p>CSV mapping · row and date checks · SHA-256 duplicate detection</p>
+            </li>
+            <li class="architecture-step">
+              <span class="architecture-index">04</span>
+              <h4>Financial Engine</h4>
+              <p>Net worth · five-factor health and risk scores · scenario simulator</p>
+            </li>
+            <li class="architecture-step">
+              <span class="architecture-index">05</span>
+              <h4>Visualization &amp; Assistant</h4>
+              <p>Recharts · Radix UI · answers traced to user records</p>
+            </li>
+            <li class="architecture-step">
+              <span class="architecture-index">06</span>
+              <h4>Access &amp; Deployment</h4>
+              <p>Supabase Auth · authenticator-app MFA · audit log · Cloudflare Workers</p>
+            </li>
+          </ol>
+        </div>
       </section>
 
       <section id="contact" data-section aria-labelledby="contact-title">
