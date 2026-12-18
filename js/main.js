@@ -28,4 +28,5 @@ addEventListener('hashchange', focusFragment);
 focusFragment();
 
 loadStage('nav', () => import('./nav.js'), $('.site-nav'));
+loadStage('walker', () => import('./walker.js'), null);
 if (new URLSearchParams(location.search).has('audit')) loadStage('audit', () => import('./audit.js'), null);

@@ -222,15 +222,22 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 .site-footer { padding: 2rem var(--gutter); font: 0.75rem var(--mono); color: var(--muted); }
 
-/* Walking strip: decorative pixel Jordan crosses right to left between Profile and Projects.
-   The GIF walks in place; CSS supplies the travel. Reduced motion leaves Jordan standing, centered. */
-.walk-strip {
-  position: relative; height: clamp(8rem, 22vw, 12rem); overflow: hidden;
-  container-type: inline-size; border-bottom: 1px solid var(--rule); pointer-events: none;
-}
-.walk-sprite { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); image-rendering: pixelated; }
+/* Walker: decorative pixel Jordan, pinned to the bottom of the screen, crosses right to left
+   for as long as Selected Projects is in view (js/walker.js toggles .is-active). The GIF walks
+   in place; CSS supplies the travel. Hidden without scripts and under reduced motion. */
+.walker { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .walk-sprite { left: 100%; transform: none; animation: walk-across 18s linear infinite; }
+  .js .walker {
+    display: block; position: fixed; inset: auto 0 0 0; z-index: 5; height: clamp(6rem, 16vw, 9rem);
+    overflow: hidden; container-type: inline-size; pointer-events: none;
+    opacity: 0; transition: opacity 400ms ease;
+  }
+  .walker.is-active { opacity: 1; }
+  .walker-sprite {
+    position: absolute; bottom: 0; left: 100%; height: 100%; width: auto; max-width: none;
+    image-rendering: pixelated; animation: walk-across 18s linear infinite; animation-play-state: paused;
+  }
+  .walker.is-active .walker-sprite { animation-play-state: running; }
 }
 @keyframes walk-across {
   to { transform: translateX(calc(-100% - 100cqw)); }
@@ -293,6 +300,6 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 @media print {
   :root { --bg: #fff; --surface: #f3f6fa; --fg: #111; --muted: #444; --rule: #bbb; --accent: #17477d; --secondary: #17477d; --optical: #17477d; color-scheme: light; }
-  .site-nav, .gis, .audit-panel, .walk-strip { display: none !important; }
+  .site-nav, .gis, .audit-panel, .walker { display: none !important; }
   .button { border: 0; padding: 0; min-height: 0; }
 }
